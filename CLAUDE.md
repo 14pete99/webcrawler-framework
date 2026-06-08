@@ -9,14 +9,14 @@ for full feature documentation.
 ### Repository Structure
 
 This project uses two repos:
-- **Public repo** — generic crawling framework (tracked in git, pushed to GitHub)
-- **Private repo** (`Webcrawler`) — archived history including domain-specific scripts
+- **Public repo** (`webcrawler-framework`) — generic crawling framework (remote: `public`)
+- **Private repo** (`Webcrawler`) — archived history including domain-specific scripts (remote: `origin`)
 
 Public repo tracks: `app/`, `tests/`, `scripts/`, `crawl_images.py`, `export_cookies.py`,
 Docker files, docs, `data/profiles/`, `.env.example`, `data/proxies.txt.example`
 
-Private/gitignored content: domain-specific scraper scripts (e.g. `scrape_touareg_ads.py`,
-`touareg_explorer.py`), `output/`, `data/proxies.txt`, `data/sessions/`, `downloads/`
+Private/gitignored content: `private/` directory (domain-specific scrapers),
+`output/`, `data/proxies.txt`, `data/sessions/`, `downloads/`
 
 ### Key Components (public — tracked in git)
 - `crawl_images.py` — CLI entry point (single URL + batch mode)
@@ -24,10 +24,10 @@ Private/gitignored content: domain-specific scraper scripts (e.g. `scrape_touare
 - `docker-compose.yml` — runs crawl4ai (port 11235), MinIO (port 9002), and the API (port 8888)
 - `output/` — default output directory (gitignored)
 
-### Private Scripts (local only — gitignored)
-- `scrape_touareg_ads.py` — Carsales Touareg scraper
-- `build_touareg_db.py`, `parse_touareg_specs.py` — Touareg data tools
-- `touareg_explorer.py` — Touareg data explorer UI
+### Private Scripts (local only — in `private/`, gitignored)
+- `private/scrape_touareg_ads.py` — Carsales Touareg scraper
+- `private/build_touareg_db.py`, `private/parse_touareg_specs.py` — Touareg data tools
+- `private/touareg_explorer.py` — Touareg data explorer UI
 
 ## Feature Preservation (CRITICAL)
 
@@ -58,8 +58,7 @@ shared files without awareness of existing functionality. These rules prevent th
    - New **generic framework features** (routers, services, stealth modules, CLI flags)
      go into `app/` or `crawl_images.py` and are tracked in `FEATURES.json`
    - New **domain-specific scrapers** (scripts targeting a particular website or personal
-     data project) must be created as root-level `.py` files, added to `.gitignore`,
-     and must NOT be added to `FEATURES.json`
+     data project) must be created inside `private/` and must NOT be added to `FEATURES.json`
    - Scraped data, cookies, and database files always go under `output/` (gitignored) —
      never create data directories outside of `output/`
    - When in doubt whether something is public or private, ask the user

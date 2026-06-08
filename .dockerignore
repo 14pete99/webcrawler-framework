@@ -6,8 +6,5 @@ output/
 downloads/
 *.egg-info
 .pytest_cache
-scrape_touareg_ads.py
-build_touareg_db.py
-parse_touareg_specs.py
-touareg_explorer.py
+private/
 data/proxies.txt
