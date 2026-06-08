@@ -1,0 +1,5 @@
+# Proxy list — format: url|type|country
+# Rotated automatically by ProxyPool
+# http://your-proxy-ip:port|datacenter|US
+# http://another-proxy:port|residential|DE
+# https://socks5-proxy:port|datacenter|AU

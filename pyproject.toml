@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webcrawler"
+version = "0.1.0"
+description = "Web crawler with stealth features and FastAPI API"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "httpx[socks]",
+    "pydantic-settings",
+    "requests",
+    "Pillow>=10.0",
+    "minio>=7.2",
+]
+
+[project.optional-dependencies]
+tls = ["curl_cffi>=0.7"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[project.scripts]
+crawl-images = "crawl_images:main"

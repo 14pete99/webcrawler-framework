@@ -1,0 +1,46 @@
+# Images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.svg
+*.ico
+*.webp
+*.tiff
+*.tif
+
+# Output directories
+output/
+output_screenshot/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Environment
+.env
+
+# Data (sessions/cookies)
+data/sessions/
+
+# Private domain-specific scripts
+scrape_touareg_ads.py
+build_touareg_db.py
+parse_touareg_specs.py
+touareg_explorer.py
+
+# Proxy list (use proxies.txt.example as template)
+data/proxies.txt
+
+# Downloads
+downloads/
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,25 @@
+{
+  "id": "default",
+  "name": "Default stealth profile",
+  "config": {
+    "user_agent": "random",
+    "headers": "realistic",
+    "js_injection": true,
+    "viewport": "random",
+    "delay_min_ms": 1000,
+    "delay_max_ms": 3000,
+    "canvas_spoof": true,
+    "webgl_spoof": true,
+    "audio_spoof": true,
+    "hardware_spoof": true,
+    "font_mask": true,
+    "fingerprint_seed": null,
+    "mouse_simulation": true,
+    "scroll_simulation": true,
+    "keyboard_simulation": true,
+    "dwell_time": true,
+    "cookie_consent_dismiss": true,
+    "referrer_chain": true,
+    "cloudflare_bypass": true
+  }
+}
